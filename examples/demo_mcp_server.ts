@@ -1,9 +1,16 @@
 // demo_mcp_server.ts
+import { randomBytes } from 'crypto'
 import { McpMqttServer } from '@emqx-ai/mcp-mqtt-sdk'
+
+// broker.emqx.io gives each username its own topic space. Use the same username
+// for the MCP server and client: set MQTT_USERNAME to the username the other one prints.
+const username = process.env.MQTT_USERNAME || `emqx-${randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 // Create MCP server
 const server = new McpMqttServer({
   host: 'mqtt://broker.emqx.io:1883',
+  username,
   serverId: 'demo-calculator-server',
   serverName: 'demo_server/calculator',
   name: 'Calculator MCP Server',

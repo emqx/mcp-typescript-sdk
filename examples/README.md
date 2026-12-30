@@ -69,16 +69,20 @@ Add module type and run scripts to `package.json`:
 
 ## Running the Demo
 
+The examples connect to the public broker broker.emqx.io, which gives each username its own topic space. The MCP server and client must use the same username to find each other. Each example uses the username in the `MQTT_USERNAME` environment variable, or generates a random one, and prints it at start.
+
 1. First, run the client:
 
 ```bash
 npm run start:client
 ```
 
-2. Open a new terminal and run the server:
+The client prints a line such as `Username: emqx-1a2b3c4d5e6f7a8b`.
+
+2. Open a new terminal and run the server with the username that the client printed:
 
 ```bash
-npm run start:server
+MQTT_USERNAME=<username printed by the client> npm run start:server
 ```
 
 Even if the client starts before the server, it will discover the server and connect to it. The client will list available tools and call the `add` tool with parameters `a=1` and `b=2`, and the `multiply` tool with parameters `a=3` and `b=4`.
