@@ -462,6 +462,8 @@ host: 'mqtt://localhost:1883'
 host: 'mqtts://broker.emqx.io:8883'
 ```
 
+The public broker broker.emqx.io gives each username its own topic space. When you use it, set `username` to a unique, hard-to-guess value, for example a long random string, and use the same username for all MCP servers and clients that need to find each other.
+
 ## Advanced Usage
 
 ### Accessing Underlying MQTT Client
